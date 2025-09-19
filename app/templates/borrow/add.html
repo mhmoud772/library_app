@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}إضافة استعارة{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card mx-auto shadow-sm" style="max-width: 500px; border-radius: 12px;">
+        <div class="card-body p-4">
+            <h4 class="card-title text-center mb-4 text-primary">
+                <i class="bi bi-journal-plus"></i> إضافة استعارة جديدة
+            </h4>
+            <form method="POST">
+                <!-- اختيار الكتاب -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">الكتاب:</label>
+                    <select class="form-select" name="book_id" required>
+                        {% for book in books %}
+                        <option value="{{ book.id }}">{{ book.title }} (المتاح: {{ book.available }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- اختيار العضو -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">العضو:</label>
+                    <select class="form-select" name="member_id" required>
+                        {% for member in members %}
+                        <option value="{{ member.id }}">{{ member.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- تاريخ الإرجاع -->
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">تاريخ الإرجاع المتوقع:</label>
+                    <input type="date" class="form-control" name="return_date" required>
+                </div>
+
+                <!-- زر الإرسال -->
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    <i class="bi bi-save"></i> تسجيل الاستعارة
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

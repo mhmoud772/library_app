@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}قائمة الاستعارات{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- العنوان + زر إضافة -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="mb-0">📖 قائمة الاستعارات</h3>
+        <a href="{{ url_for('borrow.add_borrow') }}" class="btn btn-success">
+            ➕ إضافة استعارة جديدة
+        </a>
+    </div>
+
+    <!-- جدول الاستعارات -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle">
+                    <thead class="table-primary">
+                        <tr>
+                            <th scope="col">📚 الكتاب</th>
+                            <th scope="col">👤 العضو</th>
+                            <th scope="col">تاريخ الاستعارة</th>
+                            <th scope="col">تاريخ الإرجاع المتوقع</th>
+                            <th scope="col">تم الإرجاع؟</th>
+                            <th scope="col" class="text-center">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for borrow in borrows %}
+                        <tr>
+                            <td>{{ borrow.book.title }}</td>
+                            <td>{{ borrow.member.name }}</td>
+                            <td>{{ borrow.borrow_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ borrow.return_date.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                {% if borrow.returned %}
+                                <span class="badge bg-success">نعم</span>
+                                {% else %}
+                                <span class="badge bg-danger">لا</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if not borrow.returned %}
+                                <a href="{{ url_for('borrow.mark_returned', id=borrow.id) }}"
+                                    class="btn btn-sm btn-info">✅ إرجاع</a>
+                                {% endif %}
+                                <a href="{{ url_for('borrow.edit_borrow', id=borrow.id) }}"
+                                    class="btn btn-sm btn-warning">✏️ تعديل</a>
+                                <a href="{{ url_for('borrow.delete_borrow', id=borrow.id) }}"
+                                    class="btn btn-sm btn-danger"
+                                    onclick="return confirm('هل أنت متأكد من حذف هذه الاستعارة؟');">🗑 حذف</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">لا توجد استعارات مسجلة حاليًا</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

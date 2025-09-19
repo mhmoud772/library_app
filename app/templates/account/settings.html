@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}إعدادات الحساب{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h3 class="mb-4 text-primary">إعدادات الحساب</h3>
+
+    <form method="POST" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">اسم المستخدم</label>
+            <input type="text" class="form-control" value="{{ current_user.username }}" readonly>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" name="email" class="form-control" value="{{ current_user.email }}">
+        </div>
+        <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+    </form>
+
+    <div class="mt-4">
+        <a href="{{ url_for('account.change_password') }}" class="btn btn-warning">تغيير كلمة المرور</a>
+        <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">خروج</a>
+    </div>
+</div>
+{% endblock %}

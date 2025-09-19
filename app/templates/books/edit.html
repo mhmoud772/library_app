@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block title %}تعديل كتاب{% endblock %}
+
+{% block content %}
+<style>
+    .form-container {
+        background-color: #ffffff;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    h3 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #2575fc;
+    }
+
+    .form-control-icon {
+        position: relative;
+    }
+
+    .form-control-icon i {
+        position: absolute;
+        top: 50%;
+        left: 15px;
+        transform: translateY(-50%);
+        color: #6c757d;
+    }
+
+    .form-control {
+        padding-left: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-control:focus {
+        border-color: #2575fc;
+        box-shadow: 0 0 8px rgba(37, 117, 252, 0.3);
+    }
+
+    .btn-save {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        border: none;
+        color: #fff;
+        width: 100%;
+        padding: 0.6rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+    }
+
+    .btn-save:hover {
+        background: linear-gradient(135deg, #2575fc, #6a11cb);
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .alert-text {
+        color: #dc3545;
+        font-size: 0.9rem;
+        display: none;
+        margin-top: 0.25rem;
+    }
+
+    .progress {
+        height: 10px;
+        margin-top: 0.25rem;
+    }
+</style>
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="form-container">
+            <h3>تعديل بيانات الكتاب</h3>
+            <form method="POST" id="editBookForm">
+                <div class="mb-3 form-control-icon">
+                    <i class="bi bi-book"></i>
+                    <input type="text" name="title" class="form-control" value="{{ book.title }}" required>
+                    <div class="alert-text" id="titleAlert">هذا الحقل مطلوب!</div>
+                </div>
+
+                <div class="mb-3 form-control-icon">
+                    <i class="bi bi-person"></i>
+                    <input type="text" name="author" class="form-control" value="{{ book.author }}">
+                </div>
+
+                <div class="mb-3 form-control-icon">
+                    <i class="bi bi-calendar"></i>
+                    <input type="number" name="year" class="form-control" value="{{ book.year }}">
+                </div>
+
+                <div class="mb-3 form-control-icon">
+                    <i class="bi bi-upc-scan"></i>
+                    <input type="text" name="isbn" class="form-control" value="{{ book.isbn }}">
+                </div>
+
+                <div class="mb-3 form-control-icon">
+                    <i class="bi bi-stack"></i>
+                    <input type="number" name="quantity" class="form-control" value="{{ book.quantity }}" id="quantity"
+                        required>
+                    <div class="alert-text" id="quantityAlert">الكمية منخفضة جدًا!</div>
+                    <div class="progress">
+                        <div class="progress-bar bg-success" role="progressbar" id="quantityBar" style="width: 0%">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-save">حفظ التعديلات</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quantityInput = document.getElementById('quantity');
+    const quantityAlert = document.getElementById('quantityAlert');
+    const quantityBar = document.getElementById('quantityBar');
+    const form = document.getElementById('editBookForm');
+    const titleInput = form.elements['title'];
+    const titleAlert = document.getElementById('titleAlert');
+
+    // تحديث شريط التقدم
+    const updateProgress = () => {
+        let value = parseInt(quantityInput.value);
+        if (isNaN(value) || value < 0) value = 0;
+        let percentage = Math.min((value / 20) * 100, 100); // الحد الأقصى 20
+        quantityBar.style.width = percentage + '%';
+    };
+
+    quantityInput.addEventListener('input', () => {
+        updateProgress();
+        if (parseInt(quantityInput.value) < 5) {
+            quantityAlert.style.display = 'block';
+        } else {
+            quantityAlert.style.display = 'none';
+        }
+    });
+
+    // تحقق من الحقول عند الحفظ
+    form.addEventListener('submit', (e) => {
+        let valid = true;
+        if (!titleInput.value.trim()) {
+            titleAlert.style.display = 'block';
+            valid = false;
+        } else {
+            titleAlert.style.display = 'none';
+        }
+
+        if (!valid) e.preventDefault();
+    });
+
+    // تهيئة شريط التقدم عند تحميل الصفحة
+    updateProgress();
+</script>
+{% endblock %}
